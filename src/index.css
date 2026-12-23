@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'AMX-Regular';
+  src: url('/fonts/AMX-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'AMX-Medium';
+  src: url('/fonts/AMX-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'AMX-Bold';
+  src: url('/fonts/AMX-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'AMX-Black';
+  src: url('/fonts/AMX-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'AMX-Italic';
+  src: url('/fonts/AMX-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'AMX-BlackItalic';
+  src: url('/fonts/AMX-BlackItalic.ttf') format('truetype');
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MyriadPro-Regular';
+  src: url('/fonts/MyriadPro-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-cpay-red: #de271f;
+  --color-cpay-red-hover: #c41e17;
+  --color-cp-red: #de271f;
+  --color-cp-description: #0f0f0f;
+
+  --color-claro-red: #EF3829;
+  --color-claro-red-hover: #D62B1D;
+  --color-claro-teal: #1F97AE;
+  --color-claro-teal-hover: #177B8E;
+  --color-claro-bg: #F2F2F2;
+  --color-claro-surface: #FFFFFF;
+  --color-claro-text: #222222;
+  --color-claro-muted: #6A6A6A;
+  --color-claro-border: #D0D0D0;
+  --color-claro-error: #D32F2F;
+}
+
+:root {
+  --cp-red: #de271f;
+  --cp-black: #0e0e10;
+  --cp-surface: #f5f5f6;
+  --cp-muted: #676767;
+  --cp-gray-100: #eceef0;
+  --cp-description: #0f0f0f;
+
+  --claro-red: #EF3829;
+  --claro-red-hover: #D62B1D;
+  --claro-teal: #1F97AE;
+  --claro-teal-hover: #177B8E;
+  --claro-bg: #F2F2F2;
+  --claro-surface: #FFFFFF;
+  --claro-text: #222222;
+  --claro-muted: #6A6A6A;
+  --claro-border: #D0D0D0;
+  --claro-error: #D32F2F;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--cp-surface);
+    color: var(--cp-black);
+    font-family: 'AMX-Regular', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-amx-regular {
+  font-family: 'AMX-Regular', sans-serif;
+}
+
+.font-amx-medium {
+  font-family: 'AMX-Medium', sans-serif;
+}
+
+.font-amx-bold {
+  font-family: 'AMX-Bold', sans-serif;
+}
+
+.font-amx-black {
+  font-family: 'AMX-Black', sans-serif;
+}
+
+.font-amx-italic {
+  font-family: 'AMX-Italic', sans-serif;
+  font-style: italic;
+}
+
+.font-amx-black-italic {
+  font-family: 'AMX-BlackItalic', sans-serif;
+  font-style: italic;
+}
+
+.font-myriad {
+  font-family: 'MyriadPro-Regular', sans-serif;
+}
+
+.footer-bar {
+  padding: 0px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-family: 'Roboto', 'AMX-Regular', Arial, sans-serif;
+  width: 90%;
+  margin-top: 28px;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.footer-logo img {
+  height: 32px;
+  width: auto;
+  display: block;
+}
+
+.divider {
+  width: 1px;
+  height: 35px;
+  background-color: #555555;
+}
+
+.footer-right {
+  display: flex;
+  align-items: flex-start;
+  gap: 25px;
+}
+
+.footer-card-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  text-align: center;
+}
+
+.footer-card-link img {
+  height: 70px;
+  width: auto;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.footer-card-link span {
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: normal;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+@media (max-width: 600px) {
+  .footer-bar {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 25px 15px;
+  }
+
+  .footer-left {
+    justify-content: center;
+  }
+
+  .footer-right {
+    justify-content: center;
+    width: 100%;
+  }
+}

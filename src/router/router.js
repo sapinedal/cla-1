@@ -4,7 +4,8 @@ export const CLARO_PAY_AUTH_QUERY =
   'redirect_uri=cpay-auth%3A%2F%2Fauth-redirect&client_id=claropay_android_offline&response_type=code&prompt=login%20consent&state=Dt15PV305A0OlF-e-i_wDg&nonce=eHVQ_wM46iZ9WGMGgBneUw&scope=profile%20email%20email_scope&code_challenge=qdKUeDpX-A85HFtC-f-LxXOXOoweM4QNMWv9V2yYgU4&code_challenge_method=S256&claropay_device_id=e62bd0fe81e9488b'
 
 export const ROUTES = {
-  LANDING: '/',
+  HOME: '/',
+  LANDING: '/claro-pay',
   LOGIN: '/auth/realms/claro/protocol/openid-connect/auth',
   PASSWORD: '/auth/realms/claro/login-actions/authenticate',
 }
@@ -36,8 +37,8 @@ export function clearStoredLoginIdentifier() {
 }
 
 export function buildClaroPayRoute(path) {
-  if (path === ROUTES.LANDING) {
-    return ROUTES.LANDING
+  if (path === ROUTES.HOME || path === ROUTES.LANDING) {
+    return path
   }
 
   const search =

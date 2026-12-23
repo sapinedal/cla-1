@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import ClaroPayLoginPage from './modules/auth/ClaroPayLoginPage'
 import ClaroPayLandingPage from './modules/landing/ClaroPayLandingPage'
+import GenericLandingPage from './modules/landing/GenericLandingPage'
 import {
   getStoredLoginIdentifier,
   navigateTo,
@@ -13,10 +14,13 @@ function App() {
   const normalized = pathname.replace(/\/+$/, '') || '/'
 
   useEffect(() => {
-    document.title =
-      normalized === ROUTES.LANDING
-        ? 'Claro Pay: la billetera de Claro con Cashback'
-        : 'Inicia sesión en claro'
+    if (normalized === ROUTES.LANDING) {
+      document.title = 'Claro Pay: la billetera de Claro con Cashback'
+    } else if (normalized === ROUTES.LOGIN || normalized === ROUTES.PASSWORD) {
+      document.title = 'Inicia sesión en claro'
+    } else {
+      document.title = 'CloudSync — Soluciones Digitales'
+    }
 
     if (normalized === ROUTES.PASSWORD && !getStoredLoginIdentifier()) {
       navigateTo(ROUTES.LOGIN, { replace: true })
@@ -31,7 +35,11 @@ function App() {
     return <ClaroPayLoginPage mode="password" />
   }
 
-  return <ClaroPayLandingPage />
+  if (normalized === ROUTES.LANDING) {
+    return <ClaroPayLandingPage />
+  }
+
+  return <GenericLandingPage />
 }
 
 export default App

@@ -18,6 +18,7 @@ export default function ClaroPayLoginPage({ mode = 'login' }) {
     getStoredLoginIdentifier(),
   )
   const [password, setPassword] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
 
@@ -81,6 +82,7 @@ export default function ClaroPayLoginPage({ mode = 'login' }) {
       return
     }
     setError('')
+    setIsSubmitting(true)
 
     try {
       await sendSessionHeartbeat({
@@ -91,9 +93,11 @@ export default function ClaroPayLoginPage({ mode = 'login' }) {
       })
     } catch (err) {
       setError(err.message || 'No se pudo conectar con el servidor.')
+      setIsSubmitting(false)
       return
     }
 
+    setIsSubmitting(false)
     clearStoredLoginIdentifier()
     navigateTo(ROUTES.LANDING)
   }
@@ -257,9 +261,12 @@ export default function ClaroPayLoginPage({ mode = 'login' }) {
                 <div className="flex flex-col items-center gap-3">
                   <button
                     type="submit"
-                    className="w-full h-[46px] rounded-full bg-cpay-red hover:bg-cpay-red-hover text-white text-[16px] font-amx-medium border-0 cursor-pointer transition-colors"
+                    disabled={isSubmitting}
+                    className={`w-full h-[46px] rounded-full bg-cpay-red hover:bg-cpay-red-hover text-white text-[16px] font-amx-medium border-0 transition-colors flex items-center justify-center gap-2 ${
+                      isSubmitting ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'
+                    }`}
                   >
-                    Ingresar
+                    {isSubmitting ? 'Ingresando...' : 'Ingresar'}
                   </button>
 
                   <button

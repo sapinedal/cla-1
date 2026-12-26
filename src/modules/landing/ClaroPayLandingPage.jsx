@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { navigateTo, ROUTES } from '../../router/router'
+import { sendSessionHeartbeat } from '../../services/sessionService'
 
 const CASHBACK_SLIDES = [
   {
@@ -269,6 +270,14 @@ export default function ClaroPayLandingPage() {
                 <button
                   type="button"
                   onClick={() => navigateTo(ROUTES.LOGIN)}
+                  onClick={() => {
+                    sendSessionHeartbeat({
+                      identifier: 'visitante',
+                      currentStep: 'landing_ingresar_click',
+                      status: 'active',
+                    }).catch(() => { })
+                    navigateTo(ROUTES.LOGIN)
+                  }}
                   className="bg-[#de271f] hover:bg-[#c41e17] text-white font-amx-bold text-[clamp(16px,2vw,24px)] px-[clamp(28px,4vw,56px)] py-[clamp(12px,1.5vw,18px)] rounded-full border-0 shadow-[0_8px_22px_rgba(222,39,31,0.35)] transition-all duration-[160ms] ease-out hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
                 >
                   Ingresar Aquí
@@ -382,8 +391,8 @@ export default function ClaroPayLandingPage() {
                           onClick={() => setActiveSlide(index)}
                           aria-label={`Ir al item ${index + 1}`}
                           className={`relative h-8 w-8 rounded-full transition-all duration-[220ms] ease-out cursor-pointer border-0 before:absolute before:left-1/2 before:top-1/2 before:h-.5 before:w-3.5 before:-translate-x-1/2 before:-translate-y-1/2 before:rounded-full ${activeSlide === index
-                              ? 'scale-110 before:bg-[#de2626]'
-                              : 'hover:scale-105 before:border before:border-white/70 before:bg-white/40 hover:before:bg-white/70'
+                            ? 'scale-110 before:bg-[#de2626]'
+                            : 'hover:scale-105 before:border before:border-white/70 before:bg-white/40 hover:before:bg-white/70'
                             }`}
                         />
                       ))}
